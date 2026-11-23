@@ -83,6 +83,10 @@ const nextConfig: NextConfig = {
       { source: '/blogs/:slug', destination: '/:slug/', permanent: true },
       { source: '/case-studies/sbk-properties', destination: '/case-studies/batterjee-properties/', permanent: true },
       { source: '/contact-us', destination: '/contact/', permanent: true },
+      // Old WordPress URLs that Search Console still reports as 404 (Nov 2026).
+      { source: '/home', destination: '/', statusCode: 301 },
+      { source: '/service/lead-generation-dubai', destination: '/digital-marketing-services/', statusCode: 301 },
+      { source: '/portfolio/:path*', destination: '/case-studies/', statusCode: 301 },
       // /about, /privacy, /terms were placeholder "Coming Soon" stubs — the -us/-policy/
       // -conditions versions are the real, fully-built pages matching the old
       // wide-wings.ae site's exact canonical URLs.

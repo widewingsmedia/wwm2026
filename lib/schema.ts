@@ -20,7 +20,7 @@ export const SITEWIDE_SCHEMA: Record<string, unknown> = {
   "@id": "https://wide-wings.ae/#organization",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
+    "streetAddress": "Goshi Warehouse City, Warehouse 47, 19D Street, Al Quoz Industrial Area 3",
     "addressLocality": "Dubai",
     "addressCountry": "AE",
   },
@@ -48,7 +48,7 @@ const CUSTOM_SCHEMA: Record<string, Record<string, unknown>[]> = {
         "description": "Wide Wings Media is a digital marketing agency in Dubai providing SEO, PPC, social media marketing, web development, branding, content and other digital marketing services.",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
+          "streetAddress": "Goshi Warehouse City, Warehouse 47, 19D Street, Al Quoz Industrial Area 3",
           "addressLocality": "Dubai",
           "addressCountry": "AE"
         },

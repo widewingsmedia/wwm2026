@@ -258,7 +258,7 @@ export const page: ServiceDoc = {
           "email": "info@wide-wings.ae",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
+            "streetAddress": "Goshi Warehouse City, Warehouse 47, 19D Street, Al Quoz Industrial Area 3",
             "addressLocality": "Dubai",
             "addressCountry": "AE"
           }
