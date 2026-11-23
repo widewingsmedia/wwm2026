@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import '../case-study.css';
 import CaseHero from '../CaseHero';
 import CaseGallery, { type GalleryImage } from '../CaseGallery';
 import { CaseIntro, CaseSplit, CaseChallenges, CaseProcess, CaseServices, CaseResults, CaseStats, CaseWebsitePreview } from '../CaseContent';
 import CaseDonut from '../CaseDonut';
 
-export const metadata: Metadata = {
-  title: 'Zaina Cafe: Cafe Chain Launch Case Study',
-  description: 'How Wide Wings Media delivered a full brand rollout for Zaina Cafe, driving 3x engagement growth in 60 days.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/zaina-cafe/',
+  'Zaina Cafe: Cafe Chain Launch Case Study',
+  'How Wide Wings Media delivered a full brand rollout for Zaina Cafe, driving 3x engagement growth in 60 days.',
+);
 
 const galleryImages: GalleryImage[] = [
   { src: '/zaina/Post-1.jpg', alt: 'Zaina Cafe social media post 1' },

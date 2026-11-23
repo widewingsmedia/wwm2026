@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import '../home.css';
 import './case-index.css';
 import { CASE_STUDIES } from './cases-data';
 import CaseStoryCard from './CaseStoryCard';
 
-export const metadata: Metadata = {
-  title: 'Success Stories: Case Studies',
-  description: 'Explore how Wide Wings Media has delivered brand growth, healthcare communication, and digital marketing results for clients across hospitality, healthcare, real estate, and non-profit sectors.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/',
+  'Success Stories: Case Studies',
+  'Explore how Wide Wings Media has delivered brand growth, healthcare communication, and digital marketing results for clients across hospitality, healthcare, real estate, and non-profit sectors.',
+);
 
 export default function CaseStudiesIndexPage() {
   return (

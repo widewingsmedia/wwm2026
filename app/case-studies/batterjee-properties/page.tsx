@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import '../case-study.css';
 import CaseHero from '../CaseHero';
 import CaseGallery, { type GalleryImage } from '../CaseGallery';
@@ -17,10 +18,11 @@ const galleryImages: GalleryImage[] = [
   { src: '/batterjee/batterjee-post-3.jpg', alt: 'Batterjee Properties campaign post 3' },
 ];
 
-export const metadata: Metadata = {
-  title: 'Batterjee Properties: Real Estate Developer Case Study',
-  description: 'How Wide Wings Media delivered targeted lead generation for Batterjee Properties, building a high-quality pipeline in the competitive UAE real estate market.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/batterjee-properties/',
+  'Batterjee Properties: Real Estate Developer Case Study',
+  'How Wide Wings Media delivered targeted lead generation for Batterjee Properties, building a high-quality pipeline in the competitive UAE real estate market.',
+);
 
 export default function BatterjeePropertiesCaseStudy() {
   return (

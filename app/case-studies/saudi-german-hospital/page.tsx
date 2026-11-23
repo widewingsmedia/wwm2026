@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import '../case-study.css';
 import CaseHero from '../CaseHero';
 import CaseGallery, { type GalleryImage } from '../CaseGallery';
@@ -111,10 +112,11 @@ const galleryImages: GalleryImage[] = [
   { src: '/sgh/sgh-post-93.jpg', alt: 'Saudi German Hospital campaign post 93' },
 ];
 
-export const metadata: Metadata = {
-  title: 'Saudi German Hospital Group: Healthcare Brand Growth Case Study',
-  description: 'Saudi German Health is one of the region’s leading private healthcare groups, delivering multi-specialty hospital care, clinics, and advanced medical services across the MENA region.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/saudi-german-hospital/',
+  'Saudi German Hospital Group: Healthcare Brand Growth Case Study',
+  'Saudi German Health is one of the region’s leading private healthcare groups, delivering multi-specialty hospital care, clinics, and advanced medical services across the MENA region.',
+);
 
 export default function SaudiGermanHospitalCaseStudy() {
   return (

@@ -243,7 +243,7 @@ export const page: ServiceDoc = {
           "url": "https://wide-wings.ae/",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Al Quoz Industrial Area 3",
+            "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
             "addressLocality": "Dubai",
             "addressCountry": "AE"
           },

@@ -1,6 +1,7 @@
 // JSON-LD schema markup replicated verbatim from wide-wings.ae (the legacy site),
 // scraped via scripts/scrape-old-site-seo.mjs into lib/seo/old-site-data.json.
 import oldSiteData from './seo/old-site-data.json';
+import { cleanSchemaBlock } from './schema-clean';
 
 type OldSitePage = {
   slug: string;
@@ -10,7 +11,20 @@ type OldSitePage = {
 
 // The first ld+json block is identical on every old-site page — rendered once,
 // sitewide, in app/layout.tsx instead of repeating it on every page.
-export const SITEWIDE_SCHEMA = (oldSiteData as Record<string, OldSitePage>).home.ldJson[0];
+// The scraped block has no @type (so search engines ignored it) and only a
+// city-level address; both are filled in here (SEO plan, Month 1).
+const scrapedSitewide = cleanSchemaBlock((oldSiteData as Record<string, OldSitePage>).home.ldJson[0]) ?? {};
+export const SITEWIDE_SCHEMA: Record<string, unknown> = {
+  ...scrapedSitewide,
+  "@type": "Organization",
+  "@id": "https://wide-wings.ae/#organization",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
+    "addressLocality": "Dubai",
+    "addressCountry": "AE",
+  },
+};
 
 // Hand-authored schema for pages that don't exist on the old site (new/rewritten
 // blog posts) — takes priority over the scraped old-site data below.
@@ -34,7 +48,7 @@ const CUSTOM_SCHEMA: Record<string, Record<string, unknown>[]> = {
         "description": "Wide Wings Media is a digital marketing agency in Dubai providing SEO, PPC, social media marketing, web development, branding, content and other digital marketing services.",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "22 Street, Al Quoz Industrial Area, Dubai, United Arab Emirates",
+          "streetAddress": "Warehouse #47, Goshi Warehouse City, Al Quoz Industrial Area 3",
           "addressLocality": "Dubai",
           "addressCountry": "AE"
         },

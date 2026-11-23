@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import '../case-study.css';
 import CaseHero from '../CaseHero';
 import CaseGallery, { type GalleryImage } from '../CaseGallery';
@@ -32,10 +33,11 @@ const galleryVideos: GalleryVideo[] = [
   { src: '/MAW/maw-gala-and-ghazal.mp4', poster: '/MAW/maw-gala-and-ghazal-poster.jpg', title: 'Gala and Ghazal' },
 ];
 
-export const metadata: Metadata = {
-  title: 'Make-A-Wish Saudi Arabia: Charity Awareness Case Study',
-  description: 'Make-A-Wish Saudi Arabia is a non-profit organization dedicated to granting life-changing wishes for children with critical illnesses, bringing a global humanitarian mission into the local Saudi community.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/make-a-wish-saudi-arabia/',
+  'Make-A-Wish Saudi Arabia: Charity Awareness Case Study',
+  'Make-A-Wish Saudi Arabia is a non-profit organization dedicated to granting life-changing wishes for children with critical illnesses, bringing a global humanitarian mission into the local Saudi community.',
+);
 
 export default function MakeAWishSaudiArabiaCaseStudy() {
   return (

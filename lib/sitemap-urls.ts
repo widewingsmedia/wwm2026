@@ -79,4 +79,12 @@ export const SITEMAP_URLS: [path: string, priority: number][] = [
   ['/youtube-studio-for-more-views/', 0.6],
   ['/social-media-packages-for-smes/', 0.6],
   ['/local-seo-services-dubai/', 0.6],
+  // Added 2026-11-23 (SEO plan, Month 1): pages missing from the SEO team's list.
+  ['/contact/', 0.8],
+  ['/case-studies/', 0.7],
+  ['/case-studies/zaina-cafe/', 0.6],
+  ['/case-studies/saudi-german-hospital/', 0.6],
+  ['/case-studies/al-sobh-hospital/', 0.6],
+  ['/case-studies/make-a-wish-saudi-arabia/', 0.6],
+  // batterjee-properties left out until its body copy replaces the placeholder.
 ];

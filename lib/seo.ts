@@ -25,7 +25,26 @@ export async function getPageMetadata(pageId: string): Promise<Metadata> {
   return seoDataToMetadata(seo);
 }
 
+// Google shows roughly 60 characters of a title. When the layout's brand
+// suffix would push a title past that, the title is used on its own instead.
+const BRAND_SUFFIX = ' | Wide Wings Media';
+const MAX_TITLE_LENGTH = 60;
+
+// Canonical URLs always point at the live domain. An override saved in the
+// admin SEO Manager while the site was on a preview domain (e.g.
+// wwm-mu.vercel.app) is rewritten to https://wide-wings.ae with the same path.
+function liveCanonical(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const u = new URL(url, SITE_URL);
+    return `${SITE_URL}${u.pathname}`;
+  } catch {
+    return undefined;
+  }
+}
+
 export function seoDataToMetadata(seo: SeoData): Metadata {
+  const canonical = liveCanonical(seo.canonicalUrl);
   const keywords = [seo.focusKeyword, ...(seo.secondaryKeywords ? seo.secondaryKeywords.split(',').map(k => k.trim()) : [])]
     .filter(Boolean) as string[];
 
@@ -34,16 +53,19 @@ export function seoDataToMetadata(seo: SeoData): Metadata {
     // already carry the brand, or were specified word-for-word by the client,
     // are used as-is so the brand isn't doubled.
     title: seo.metaTitle
-      ? (/wide wings/i.test(seo.metaTitle) || EXACT_TITLE_PAGES.has(seo.pageId) ? { absolute: seo.metaTitle } : seo.metaTitle)
+      ? (/wide wings/i.test(seo.metaTitle) || EXACT_TITLE_PAGES.has(seo.pageId)
+        || seo.metaTitle.length + BRAND_SUFFIX.length > MAX_TITLE_LENGTH
+        ? { absolute: seo.metaTitle }
+        : seo.metaTitle)
       : undefined,
     description: seo.metaDescription || undefined,
     keywords: keywords.length ? keywords : undefined,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: canonical ? { canonical } : undefined,
     robots: { index: !seo.noindex, follow: !seo.nofollow },
     openGraph: {
       title: seo.ogTitle || seo.metaTitle || undefined,
       description: seo.ogDescription || seo.metaDescription || undefined,
-      url: seo.canonicalUrl || undefined,
+      url: canonical,
       type: 'website',
       images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
     },
@@ -53,5 +75,18 @@ export function seoDataToMetadata(seo: SeoData): Metadata {
       description: seo.ogDescription || seo.metaDescription || undefined,
       images: seo.ogImage ? [seo.ogImage] : undefined,
     },
+  };
+}
+
+// Metadata for pages that are not managed in the SEO Manager (e.g. case
+// studies). Gives them their own canonical and og:url; without these they
+// inherit the home page's canonical from the root layout.
+export function staticPageMetadata(path: string, title: string, description: string): Metadata {
+  const url = `${SITE_URL}${path}`;
+  return {
+    title: title.length + BRAND_SUFFIX.length > MAX_TITLE_LENGTH ? { absolute: title } : title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'website' },
   };
 }

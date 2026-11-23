@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { staticPageMetadata } from '@/lib/seo';
 import '../case-study.css';
 import CaseHero from '../CaseHero';
 import CaseGallery, { type GalleryImage } from '../CaseGallery';
@@ -53,10 +54,11 @@ const galleryImages: GalleryImage[] = [
   { src: '/alsaboh/al-sobh-post-36.jpg', alt: 'Al Sobh Hospital campaign post 36' },
 ];
 
-export const metadata: Metadata = {
-  title: 'Al Sobh Hospital: Healthcare Communication Case Study',
-  description: 'Al Sobh Hospital is a specialized healthcare destination in Jeddah, operating under Saudi German Health, combining general medical care with psychiatric care, addiction treatment, rehabilitation, and long-term therapeutic support.',
-};
+export const metadata: Metadata = staticPageMetadata(
+  '/case-studies/al-sobh-hospital/',
+  'Al Sobh Hospital: Healthcare Communication Case Study',
+  'Al Sobh Hospital is a specialized healthcare destination in Jeddah, operating under Saudi German Health, combining general medical care with psychiatric care, addiction treatment, rehabilitation, and long-term therapeutic support.',
+);
 
 export default function AlSobhHospitalCaseStudy() {
   return (
