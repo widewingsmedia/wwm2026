@@ -48,6 +48,8 @@ const PAGE_ACTION_REDIRECTS: Record<string, string> = {
   'reliable-paid-ads-agency-in-dubai': 'ppc-advertising-company-dubai',
   'ppc-for-ecommerce-dubai': 'ppc-advertising-company-dubai',
   'content-creation-graphic-design': 'content-creation-dubai',
+  // SEO plan, Month 2 (Nov 2026): merged into the main healthcare page.
+  'healthcare-marketing': 'healthcare-marketing-agency-in-dubai',
 };
 
 const nextConfig: NextConfig = {

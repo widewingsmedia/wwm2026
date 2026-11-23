@@ -14,6 +14,7 @@ import { getAllPosts } from '@/lib/admin/all-posts';
 import { getNewPost } from '@/lib/admin/new-posts-kv';
 import { getHiddenSlugs } from '@/lib/admin/post-visibility-kv';
 import { buildBlogSchema } from '@/lib/schema-builder';
+import { serviceLinkFor } from '@/lib/blog-service-links';
 import type { Post } from '../posts-data';
 
 export const revalidate = 0; // always fetch fresh from KV, never cache
@@ -8016,6 +8017,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ? <div dangerouslySetInnerHTML={{ __html: kvHtml }} />
     : CONTENT[slug];
   const related = getRelated(allPosts, hiddenSlugs, slug, post.category);
+  const serviceLink = serviceLinkFor(slug, post.category);
 
   // Hand-authored schema (lib/schema.ts) takes priority; posts created via
   // the admin "New Blog Post" upload have none there, so build it on the fly
@@ -8104,6 +8106,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {content ?? (
               <p>Full article coming soon. Check back shortly for the complete post.</p>
             )}
+            <p className="bp-service-link">
+              Want expert help with this? Wide Wings Media offers{' '}
+              <Link href={serviceLink.href}>{serviceLink.anchor}</Link>.
+            </p>
             <p className="bp-copyright">All content belongs to Wide Wings Media.</p>
           </article>
 

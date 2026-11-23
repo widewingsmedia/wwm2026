@@ -544,7 +544,10 @@ export default function HomePage({ posts }: { posts: Post[] }) {
             {posts.map(post => (
               <Link key={post.slug} href={`/${post.slug}/`} className="blog-card">
                 <div className="blog-thumb">
-                  <div className="blog-thumb-img" style={{backgroundImage:`url('${post.image}')`}}></div>
+                  <div className="blog-thumb-img">
+                    {/* next/image serves a resized WebP instead of the full-size upload */}
+                    <Image src={post.image} alt="" fill sizes="(max-width: 768px) 90vw, 33vw" style={{ objectFit: 'cover' }} />
+                  </div>
                   <div className="blog-thumb-tag">{post.category}</div>
                 </div>
                 <div className="blog-body">

@@ -179,6 +179,18 @@
 }
 .bp-article a:hover { color: #ff9ecf; }
 
+/* Link from each post to its service page (lib/blog-service-links.ts) */
+.bp-service-link {
+  margin-top: 40px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(167,49,132,0.14), rgba(207,168,33,0.09));
+  border: 1px solid rgba(207,168,33,0.25);
+  font-size: 1.05rem;
+}
+.bp-article .bp-service-link a { color: #cfa821; }
+.bp-article .bp-service-link a:hover { color: #ebd323; }
+
 .bp-copyright {
   font-family: Calibri, sans-serif;
   font-size: 0.88rem;
