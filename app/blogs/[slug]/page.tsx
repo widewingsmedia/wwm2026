@@ -15,6 +15,7 @@ import { getNewPost } from '@/lib/admin/new-posts-kv';
 import { getHiddenSlugs } from '@/lib/admin/post-visibility-kv';
 import { buildBlogSchema } from '@/lib/schema-builder';
 import { serviceLinkFor } from '@/lib/blog-service-links';
+import { DECEMBER_2026_CONTENT, DECEMBER_2026_FAQS } from './december-2026-posts';
 import type { Post } from '../posts-data';
 
 export const revalidate = 0; // always fetch fresh from KV, never cache
@@ -95,6 +96,9 @@ const PAGE_TITLES: Record<string, string> = {
 /* ── per-post featured-image crop override — most posts crop fine centered;
    only override here when a specific image needs the focal point shifted. ── */
 const FEATURED_IMAGE_POSITION: Record<string, string> = {
+  // keep the lantern and the phone in the wide 2.5:1 header crop
+  'ramadan-marketing-plan-uae': 'center 62%',
+  'rank-higher-google-maps-abu-dhabi': 'center 60%',
 };
 
 /* ── per-post content map ── */
@@ -8015,7 +8019,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const kvHtml = await getBlogContent(slug);
   const content = kvHtml
     ? <div dangerouslySetInnerHTML={{ __html: kvHtml }} />
-    : CONTENT[slug];
+    : CONTENT[slug] ?? DECEMBER_2026_CONTENT[slug];
   const related = getRelated(allPosts, hiddenSlugs, slug, post.category);
   const serviceLink = serviceLinkFor(slug, post.category);
 
@@ -8034,6 +8038,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         category: dynamicPost.category,
         createdAt: dynamicPost.createdAt,
         faqItems: dynamicPost.faqItems,
+      });
+    } else if (post.publishAt) {
+      // Scheduled posts written in code (Nov 2026 onwards) have no hand-authored
+      // schema: build BlogPosting (+ FAQPage where we have plain-text FAQs).
+      postSchema = buildBlogSchema({
+        slug: post.slug,
+        title: post.title,
+        metaDescription: post.excerpt,
+        image: post.image,
+        category: post.category,
+        createdAt: post.publishAt,
+        faqItems: DECEMBER_2026_FAQS[slug] ?? [],
       });
     }
   }

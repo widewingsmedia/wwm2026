@@ -43,6 +43,7 @@ const BY_CATEGORY: Record<string, ServiceLink> = {
 
 const SLUG_OVERRIDES: Record<string, ServiceLink> = {
   'local-seo-and-ai-for-small-businesses': SERVICES.localSeo,
+  'rank-higher-google-maps-abu-dhabi': { href: '/local-seo-services-in-abu-dhabi/', anchor: 'local SEO services in Abu Dhabi' },
   'multiple-business-locations-uae': SERVICES.localSeo,
   'what-are-banner-ads': SERVICES.ppc,
   'improve-website-conversion-rates-uae': SERVICES.analytics,
