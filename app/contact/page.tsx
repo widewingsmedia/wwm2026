@@ -7,6 +7,7 @@ import './contact.css';
 import SchemaScripts from '@/components/SchemaScripts';
 import WingFlightCanvas from '@/components/WingFlightCanvas';
 import { getPageSchema } from '@/lib/schema';
+import { trackEvent } from '@/components/Analytics';
 
 const PAGE_SCHEMA = getPageSchema('contact-us');
 
@@ -69,6 +70,7 @@ export default function ContactPage() {
         const body = await res.json().catch(() => null);
         throw new Error(body?.error ?? 'Something went wrong. Please try again.');
       }
+      trackEvent('generate_lead', { form: 'contact', service: String(data.get('service') ?? '') });
       router.push('/contact/thank-you');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');

@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import ChatWidget from "@/components/ChatWidget";
+import Analytics from "@/components/Analytics";
 import { getPageMetadata } from "@/lib/seo";
 import { SITEWIDE_SCHEMA } from "@/lib/schema";
 
@@ -68,6 +69,8 @@ export default async function RootLayout({
           </a>
         )}
         {!hideChrome && <ChatWidget />}
+        {/* Google Analytics: live site only, never on admin/leadsheet */}
+        {!hideChrome && process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   );

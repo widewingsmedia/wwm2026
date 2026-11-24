@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { store } from '@/lib/admin/store';
+import { addEnquiry } from '@/lib/admin/enquiries-kv';
 import { appendToSheet } from '@/lib/admin/settings';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'One of the fields is too long.' }, { status: 400 });
   }
 
-  const enquiry = store.enquiries.add({ name, email, phone, service, message, source });
+  const enquiry = await addEnquiry({ name, email, phone, service, message, source });
 
   // Mirror to Google Sheets if the webadmin has configured sync.
   // A sheet failure never blocks the submission — the enquiry is already stored.

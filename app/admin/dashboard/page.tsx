@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/admin/auth';
 import { store } from '@/lib/admin/store';
+import { listEnquiries } from '@/lib/admin/enquiries-kv';
 import { POSTS } from '@/app/blogs/posts-data';
 import AdminShell from '@/components/admin/AdminShell';
 
@@ -9,7 +10,7 @@ export default async function Dashboard() {
   if (!session) redirect('/admin/login');
 
   const pages = store.pages.list();
-  const enquiries = store.enquiries.list();
+  const enquiries = await listEnquiries();
   const newEnquiries = enquiries.filter(e => e.status === 'new').length;
   const seoData = store.seo.list();
   const seoFilled = seoData.filter(s => s.metaTitle && s.metaDescription).length;
