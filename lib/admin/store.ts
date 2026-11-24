@@ -400,14 +400,17 @@ const enquiries: Enquiry[] = [
   { id: 'enq-005', name: 'Raj Sharma', email: 'raj@indiadubai.com', phone: '+971 56 789 0123', service: 'Web & App Development', message: 'Need a B2B e-commerce platform built. Would like to discuss requirements.', status: 'read', receivedAt: '2026-06-15T08:20:00Z' },
 ];
 
-const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; secondaryKeywords: string }> = {
+// metaDescription (optional) overrides the post excerpt in search results only;
+// the excerpt still shows on blog cards. Added Nov 2026 for page-1 posts with low click rates.
+const BLOG_SEO: Record<string, { metaTitle: string; metaDescription?: string; focusKeyword: string; secondaryKeywords: string }> = {
   'ecommerce-website-development-dubai': {
     metaTitle: 'Ecommerce Website Development Dubai | Build & Grow Online',
     focusKeyword: 'ecommerce website development Dubai',
     secondaryKeywords: 'online store development Dubai, ecommerce solutions UAE, Shopify development Dubai',
   },
   'search-engine-marketing-company-dubai': {
-    metaTitle: 'Search Engine Marketing Company in Dubai | ROI-Driven SEM',
+    metaTitle: 'SEM Company in Dubai | Search Engine Marketing Agency',
+    metaDescription: 'SEM agency in Dubai running Google search ads for UAE buyers: keyword research, ad copy, bidding and tracking. Get a free SEM audit today.',
     focusKeyword: 'search engine marketing company Dubai',
     secondaryKeywords: 'SEM agency Dubai, PPC agency Dubai, Google Ads Dubai, paid search UAE',
   },
@@ -442,7 +445,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'restaurant marketing Dubai, food & beverage marketing UAE, social media for restaurants',
   },
   'google-ads-agency-dubai': {
-    metaTitle: 'Google Ads Agency in Dubai | Measurable ROI Results',
+    metaTitle: 'Google Ads Agency in Dubai | Google AdWords Management',
+    metaDescription: 'Google Ads agency in Dubai managing Search, Shopping, Display and YouTube campaigns for UAE businesses, built for measurable leads and sales.',
     focusKeyword: 'Google Ads agency in Dubai',
     secondaryKeywords: 'Google AdWords Dubai, PPC management Dubai, Google advertising UAE',
   },
@@ -467,7 +471,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'artificial intelligence UAE, agentic AI UAE, AI automation UAE, AI governance UAE, UAE AI strategy, bilingual AI UAE',
   },
   'real-estate-content-writing-uae': {
-    metaTitle: 'Real Estate Content Writing Services in the UAE',
+    metaTitle: 'Real Estate Content Writing Services in Dubai & the UAE',
+    metaDescription: 'Real estate content writing services in Dubai and the UAE: SEO-rich, multilingual property content that builds trust and brings more leads.',
     focusKeyword: 'real estate content writing UAE',
     secondaryKeywords: 'property content writing Dubai, real estate SEO content UAE, property marketing content',
   },
@@ -512,7 +517,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'advertising agency Dubai, ad company UAE, marketing agency Dubai',
   },
   'broadcast-tv-advertising-for-millions': {
-    metaTitle: 'Broadcast TV Advertising: Maximize Your Reach to Millions',
+    metaTitle: 'What Is Broadcast Advertising? TV Advertising in the UAE',
+    metaDescription: 'What broadcast advertising is, how TV and radio advertising work, and how UAE brands use broadcast TV to reach millions of viewers.',
     focusKeyword: 'broadcast TV advertising',
     secondaryKeywords: 'TV advertising UAE, television ads Dubai, broadcast media marketing',
   },
@@ -527,7 +533,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'AI marketing trends, artificial intelligence advertising, AI campaign optimization',
   },
   'creative-street-marketing-solutions': {
-    metaTitle: 'Street Marketing and Advertising: Lasting Impression',
+    metaTitle: 'Street Marketing & Advertising: Types, Ideas and Strategy',
+    metaDescription: 'The main types of street marketing and street advertising, with strategy tips and ideas for Dubai brands that want a lasting impression.',
     focusKeyword: 'street marketing and advertising',
     secondaryKeywords: 'outdoor advertising Dubai, street furniture advertising UAE, guerrilla marketing Dubai',
   },
@@ -622,7 +629,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'audience targeting strategy, customer segmentation, market targeting Dubai',
   },
   'power-of-reputation-management': {
-    metaTitle: 'Online Reputation Management: How People View Your Company',
+    metaTitle: 'Online Reputation Management in Dubai: Protect Your Brand',
+    metaDescription: 'Online reputation management for Dubai businesses: how reviews shape what customers think, and how to build a stronger brand presence online.',
     focusKeyword: 'online reputation management',
     secondaryKeywords: 'brand reputation Dubai, ORM services UAE, manage online reviews',
   },
@@ -632,7 +640,8 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'cinema ads UAE, movie theater advertising Dubai, film advertising Middle East',
   },
   'best-time-to-post-on-instagram-in-uae': {
-    metaTitle: 'Best Time to Post on Instagram in UAE: 2026 Posting Guide',
+    metaTitle: 'Best Time to Post on Instagram in UAE (2026): By Day & Reels',
+    metaDescription: 'The best times to post on Instagram in the UAE and Dubai for every day of the week, including Friday and the weekend, plus the best times for Reels.',
     focusKeyword: 'best time to post on instagram in uae',
     secondaryKeywords: 'best time to post on instagram, best time of day to post on instagram, best time to post on instagram monday, best time to post on instagram sunday, best time to post on instagram weekend, best day and time to post on instagram, best time to post videos on instagram, best time to post a video on instagram',
   },
@@ -642,12 +651,14 @@ const BLOG_SEO: Record<string, { metaTitle: string; focusKeyword: string; second
     secondaryKeywords: 'social media campaign strategy, run social media campaigns UAE, marketing campaign Dubai',
   },
   'youtube-studio-for-more-views': {
-    metaTitle: 'YouTube Studio for More Views: Boost Your Channel Fast',
+    metaTitle: 'YouTube Studio Guide: Use Analytics to Get More Views',
+    metaDescription: 'How to use YouTube Studio analytics and audience insights to plan uploads, improve your videos and get more views on your channel.',
     focusKeyword: 'YouTube Studio for more views',
     secondaryKeywords: 'grow YouTube channel, YouTube analytics tips, video SEO UAE',
   },
   'ai-video-creation-trends': {
-    metaTitle: 'AI Video Creation Trends Shaping the Industry in 2026',
+    metaTitle: 'AI Video Trends 2026: How AI Is Changing Video Creation',
+    metaDescription: 'The biggest AI video trends of 2026, from AI video generation and editing to avatars and translation, and what they mean for brands.',
     focusKeyword: 'AI video creation trends',
     secondaryKeywords: 'AI video tools, generative AI video, AI video marketing, AI video translation, content authenticity',
   },
@@ -693,12 +704,12 @@ export function blogSeoDefault(post: (typeof POSTS)[number]): SeoData {
     pageTitle: post.title,
     slug: `/${post.slug}`,
     metaTitle: resolvedTitle,
-    metaDescription: post.excerpt,
+    metaDescription: blogMeta?.metaDescription ?? post.excerpt,
     focusKeyword: blogMeta?.focusKeyword ?? '',
     secondaryKeywords: blogMeta?.secondaryKeywords ?? '',
     canonicalUrl: `https://wide-wings.ae/${post.slug}`,
     ogTitle: resolvedTitle,
-    ogDescription: post.excerpt,
+    ogDescription: blogMeta?.metaDescription ?? post.excerpt,
     ogImage: post.image,
     twitterCard: 'summary_large_image',
     robots: 'index, follow',
