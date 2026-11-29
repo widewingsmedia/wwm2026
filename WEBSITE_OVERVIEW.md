@@ -1,6 +1,6 @@
 # Wide Wings Media — Website Overview & Status
 
-_Living reference for the `wwm2-nextjs` project. Last reviewed: 2026-10-16._
+_Living reference for the `wwm2-nextjs` project. Last reviewed: 2026-11-29._
 
 Wide Wings Media (wide-wings.ae) is a full‑service digital marketing agency site
 based in Dubai, UAE. This repo is a **Next.js 16.2.9 / React 19** rebuild of the
@@ -51,7 +51,10 @@ this project (CLI is logged in to a different team). See `../CLAUDE.md`.
     `local-seo-agency-for-startups` → `local-seo-services-dubai`,
     `systematic-search-engine-optimization` → `seo-services-dubai`,
     `reliable-paid-ads-agency-in-dubai` + `ppc-for-ecommerce-dubai` → `ppc-advertising-company-dubai`,
-    `content-creation-graphic-design` → `content-creation-dubai`.
+    `content-creation-graphic-design` → `content-creation-dubai`; and (Nov 2026, SEO plan)
+    `healthcare-marketing` → `healthcare-marketing-agency-in-dubai` (post removed from `POSTS`).
+  - Old WordPress URLs Search Console still reported as 404 (**301**): `/home` → `/`,
+    `/service/lead-generation-dubai` → `/digital-marketing-services/`, `/portfolio/*` → `/case-studies/`.
 - `middleware.ts`:
   - injects `x-pathname` header (root layout reads it to hide chrome on `/admin`,
     `/leadsheet` and the standalone `/home-v4` preview);
@@ -122,6 +125,47 @@ Root title template `'%s | Wide Wings Media'`.
   list (case studies, `/contact/`, retired posts) are intentionally left out — to add a
   page to the sitemap, add it to `lib/sitemap-urls.ts`.
 - Sitemap/robots/llms.txt only emit real content when `NEXT_PUBLIC_SITE_LIVE === 'true'`.
+- **Nov 2026 SEO rules (keep these when adding pages):**
+  - **Canonicals always use `https://wide-wings.ae`** — `seoDataToMetadata` rewrites any other host
+    (an old SEO Manager override pointed Contact at `wwm-mu.vercel.app`). Pages outside the SEO Manager
+    (case studies) use `staticPageMetadata(path, title, description)` from `lib/seo.ts`; without it a page
+    inherits the home page's canonical from the root layout.
+  - **Title length:** if adding " | Wide Wings Media" would push a title past 60 characters, the title is
+    used on its own (`{ absolute }`). Client wording is never shortened, only the suffix is dropped.
+  - **No self-rated review markup:** `components/SchemaScripts.tsx` runs every block through
+    `lib/schema-clean.ts`, which drops `Product` / `Review` / `AggregateRating` nodes and `aggregateRating`
+    / `review` keys (the scraped old-site schema claimed 4.9★ / 120). The real reviews live on the Google
+    Business Profile.
+  - **One NAP everywhere:** phone `+971 4 335 2645` (office; `+971 55 565 7609` is the mobile/WhatsApp),
+    address `Goshi Warehouse City, Warehouse 47, 19D Street, Al Quoz Industrial Area 3, Dubai` — the same
+    wording as the Google Business Profile ("Wide Wings Media LLC"). `SITEWIDE_SCHEMA` is typed as
+    `Organization` (`@id https://wide-wings.ae/#organization`) with that address.
+  - **Blog SEO:** `BLOG_SEO` in `lib/admin/store.ts` holds `metaTitle` and an optional `metaDescription`
+    (search results only; blog cards keep `excerpt`). Scheduled posts without hand-authored schema get a
+    `BlogPosting` (+ `FAQPage` where plain-text FAQs exist) graph built in `app/blogs/[slug]/page.tsx`.
+  - **Blog → service links:** every post ends with a keyword link to its service page, chosen by category
+    in `lib/blog-service-links.ts` (`SLUG_OVERRIDES` wins; a page never links to itself). Add new
+    categories there.
+  - **Sitemap additions (2026-11-23):** `/contact/` and four case studies. `batterjee-properties` stays
+    out until its placeholder copy is replaced.
+
+### Analytics & leads (live since 2026-11-24)
+
+- **Google Analytics 4** — account "Wide Wings Media" (299539521), property `wide-wings.ae` (424052025),
+  stream `G-T7R3YW7F1D`. `components/Analytics.tsx`, rendered from the root layout in production only and
+  never on `/admin` or `/leadsheet`. Page views come from GA4 enhanced measurement. Lead events:
+  `generate_lead` (contact form, fired in `app/contact/page.tsx`), `phone_click`, `whatsapp_click`,
+  `email_click` (click listener on `tel:`, `wa.me`, `mailto:` links). Before this the new site sent no GA
+  data at all, so visitor numbers start on 2026-11-24.
+- **Key events:** `generate_lead` is a key event. `phone_click`, `whatsapp_click` and `email_click` still
+  need starring in GA Admin › Data display › Events › Recent events (the 2026-11-25 scheduled attempt used
+  a Chrome profile without GA access and changed nothing).
+- **Enquiries are stored in Vercel KV** (`lib/admin/enquiries-kv.ts`, hash `enquiries`; local dev writes
+  `enquiries:dev`). Before 2026-11-24 they were in memory only and were cleared on every deploy, so older
+  leads are lost unless Google Sheets sync was on.
+- **Search Console:** domain property `sc-domain:wide-wings.ae`. Baseline (2026-11-23, last 3 months):
+  241 clicks, 94.4K impressions, avg position 31.7, 77 pages indexed — see `seo-reports/2026-11-23-baseline.md`
+  (untracked).
 
 ---
 
@@ -172,12 +216,13 @@ Default creds are env‑overridable (`WEBADMIN_USER/PASS`, `SEO_*`, `ENQUIRY_*`,
 | Blog body HTML | KV | `blog:<slug>` |
 | Admin‑uploaded posts | KV | via `new-posts-kv.ts` |
 | Hidden blog slugs | KV | `blog:hidden-slugs` |
+| Contact enquiries (since 2026-11-24) | KV | hash `enquiries` (dev: `enquiries:dev`) |
 | Redirect overrides | KV | `redirects:all` |
 | Password overrides | KV | `admin-pw:<role>` |
 | Team roster | KV | `settings:team` |
 | Google Sheets settings | KV + file | `settings:google-sheets` |
 | Chat events | Neon Postgres (`chat_events`) + file fallback | — |
-| Pages / enquiries / media | **in‑memory only** (`lib/admin/store.ts`) — reset on redeploy | — |
+| Pages / media (and enquiries if KV is down) | **in‑memory only** (`lib/admin/store.ts`) — reset on redeploy | — |
 
 ---
 
@@ -212,6 +257,17 @@ Default creds are env‑overridable (`WEBADMIN_USER/PASS`, `SEO_*`, `ENQUIRY_*`,
   comes from KV; `PAGE_TITLES` / FAQ / schema layered on in `[slug]/page.tsx`.
   Rule: **one post per day max**; the WhatsApp Business Marketing post is on hold
   (`publishAt` 2099) until the client says to unhide it.
+  - Schedule: one post every **Tuesday**, `publishAt` `T09:00:00+05:30` (= 07:30 UAE). Scheduled through
+    2026-12-29; nothing after that yet.
+  - December 2026 posts (written in-house for the SEO plan) live in
+    `app/blogs/[slug]/december-2026-posts.tsx` (`DECEMBER_2026_CONTENT` + plain-text `DECEMBER_2026_FAQS`,
+    reused for FAQ schema). New posts can follow that file pattern instead of growing the 8,000-line page.
+  - Featured images: `public/blog/<slug>.webp`, ~1600 px, < 150 KB; the user supplies new stock images per
+    post (don't reuse old ones). `FEATURED_IMAGE_POSITION` in `[slug]/page.tsx` sets the crop focus for the
+    2.5:1 header.
+  - To preview a scheduled post locally, temporarily backdate its `publishAt` and restore it afterwards.
+- **Home page blog cards** use `next/image` (`fill`) inside `.blog-thumb-img` (the parallax div), not a
+  CSS background, so they load resized WebP.
 - **Case studies** = `app/case-studies/cases-data.tsx` `CASE_STUDIES[]` (5 entries)
   + rich per‑page components (`CaseHero`, `CaseGallery`, `CaseVideoGallery`,
   `CaseDonut`, `ShatterSlideshow`, etc.).
@@ -264,6 +320,17 @@ One‑off Node scripts + saved HTML for the blog migration: `scrape-old-site-seo
   full‑width layouts for long text, gold title icons on cards/rows/steps.
 - **/home-v4 redesign preview** built (smoke animation, review rail, success‑story
   video, animated wing mark, new menu) — currently hidden in production (see §2).
+- **Nov 2026 — 3-month SEO plan, Months 1–2** (plan deck and progress deck in the repo root, untracked):
+  - Month 1 (2026-11-23): canonical fixes, review-markup removal, one NAP in schema, title suffix rule,
+    sitemap additions, old WordPress 404 redirects, Search Console baseline.
+  - Month 2 (2026-11-23/24): blog → service links, healthcare pages merged, home blog images, 5 December
+    posts scheduled, sharper titles/descriptions for 9 page-1 posts with low click rates.
+  - Tracking (2026-11-24): GA4 + lead events, enquiries saved in KV (see §3).
+  - Client-facing docs: service-page approval draft
+    (https://claude.ai/artifact/75GFMoAxSjrF6matDEFjF5), December blog plan
+    (https://claude.ai/artifact/T9p8zyLQdhwwswv8Rw4bgz), visitors report
+    (https://claude.ai/artifact/QhwKDTHYsohAt6BHBzYeYZ). Client-facing material frames fixes as plan
+    items, never as faults; no page-speed scores, no Arabic pages.
 
 ### 🚧 In progress / known gaps
 
@@ -277,10 +344,21 @@ One‑off Node scripts + saved HTML for the blog migration: `scrape-old-site-seo
   - Content Creation page keeps six "WWM's current…" research‑note sentences verbatim
     from the doc — confirm whether they should stay;
   - services index has no Graphic Design card yet;
-  - sitewide schema still carries the old phone number `+971589852690`;
+  - ~~sitewide schema still carries the old phone number `+971589852690`~~ — fixed 2026-11-23;
   - KV SEO overrides set in Admin → SEO take priority over the new meta — check they
     don't mask the new titles.
 - `/home-v4` is waiting on approval; replace its 2 placeholder reviews before launch.
+- **SEO plan, still open (Nov 2026):**
+  - service-page FAQs/headings for PPC, B2B SEO, Local SEO Abu Dhabi and SEO Services — drafted, waiting for
+    client approval and three facts (Google Ads budget/fee, B2B SEO price, free audit?); the other 8 service
+    pages not drafted yet;
+  - star `phone_click` / `whatsapp_click` / `email_click` as GA4 key events;
+  - Google Business Profile: fill the empty fields; link the profile from the site (needs its Maps link);
+  - redirect chains (`/blogs/…`, `/services/…` take 2 hops) — waits until the local `middleware.ts`
+    preview changes are committed or dropped;
+  - blog posts from January 2027 onwards;
+  - Month 3: UAE directory listings, Google reviews, PR/guest articles, case studies with results,
+    monthly report (Search Console + GA4).
 - Default admin credentials are committed as fallbacks in `lib/admin/auth.ts` /
   `middleware.ts` — confirm all `*_USER` / `*_PASS` / `ADMIN_SECRET` /
   `LEADSHEET_*` env vars are set in production.
