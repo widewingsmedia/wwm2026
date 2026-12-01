@@ -157,9 +157,9 @@ Root title template `'%s | Wide Wings Media'`.
   `generate_lead` (contact form, fired in `app/contact/page.tsx`), `phone_click`, `whatsapp_click`,
   `email_click` (click listener on `tel:`, `wa.me`, `mailto:` links). Before this the new site sent no GA
   data at all, so visitor numbers start on 2026-11-24.
-- **Key events:** `generate_lead` is a key event. `phone_click`, `whatsapp_click` and `email_click` still
-  need starring in GA Admin › Data display › Events › Recent events (the 2026-11-25 scheduled attempt used
-  a Chrome profile without GA access and changed nothing).
+- **Key events:** all four lead events (`generate_lead`, `phone_click`, `whatsapp_click`, `email_click`) are
+  key events since 2026-11-30 (GA Admin › Data display › Events). A new event must appear in Recent
+  events before it can be starred. First week (24–29 Nov): 116 users, 1 contact form sent, 2 WhatsApp clicks.
 - **Enquiries are stored in Vercel KV** (`lib/admin/enquiries-kv.ts`, hash `enquiries`; local dev writes
   `enquiries:dev`). Before 2026-11-24 they were in memory only and were cleared on every deploy, so older
   leads are lost unless Google Sheets sync was on.
@@ -352,7 +352,6 @@ One‑off Node scripts + saved HTML for the blog migration: `scrape-old-site-seo
   - service-page FAQs/headings for PPC, B2B SEO, Local SEO Abu Dhabi and SEO Services — drafted, waiting for
     client approval and three facts (Google Ads budget/fee, B2B SEO price, free audit?); the other 8 service
     pages not drafted yet;
-  - star `phone_click` / `whatsapp_click` / `email_click` as GA4 key events;
   - Google Business Profile: fill the empty fields; link the profile from the site (needs its Maps link);
   - redirect chains (`/blogs/…`, `/services/…` take 2 hops) — waits until the local `middleware.ts`
     preview changes are committed or dropped;
