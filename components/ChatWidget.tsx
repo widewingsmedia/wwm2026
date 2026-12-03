@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './chat-widget.css';
 
 /* ── Destinations ── */
-const CALENDLY = 'https://calendly.com/wide-wings-media';
+// Meeting booking (Calendly) removed 2026-12-03; an in-house booking option is planned.
 const CONTACT = '/contact';
 
 /* ── Inline SVG icon set ── */
@@ -84,9 +84,9 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => {
   );
 };
 
-const BookLink = () => (
-  <A href={CALENDLY}>
-    <span className="cw-link-text">Book a Meeting</span> <Ico name="calendar" />
+const ContactLink = () => (
+  <A href={CONTACT}>
+    <span className="cw-link-text">Contact Us</span> <Ico name="mail" />
   </A>
 );
 
@@ -97,12 +97,12 @@ type LogItem =
   | { id: number; role: 'user'; text: string }
   | { id: number; role: 'bot'; item: BotItem };
 
-const bookCta = (
+const contactCta = (
   <>
-    {"If you'd like to discuss your brand's needs, you can easily book a meeting with our team here "}
+    {"If you'd like to discuss your brand's needs, you can easily get in touch with our team here "}
     <Ico name="arrow-down" />
     {'\n\n'}
-    <BookLink />
+    <ContactLink />
   </>
 );
 
@@ -170,7 +170,6 @@ export default function ChatWidget() {
 
   const mainOpts = (): Opt[] => [
     { label: <>Learn about our services <Ico name="bulb" /></>, echo: 'Learn about our services', onClick: () => openFaq('Learn about our services') },
-    { label: <>Book a meeting <Ico name="calendar" /></>, echo: 'Book a meeting', onClick: () => external('Book a meeting', CALENDLY) },
     { label: <>Contact our team <Ico name="mail" /></>, echo: 'Contact our team', onClick: () => external('Contact our team', CONTACT) },
   ];
 
@@ -239,7 +238,7 @@ export default function ChatWidget() {
       echo: 'Our Services',
       bubbles: [
         (<>{'We are a full-service marketing agency.\nOur services include social media management, content creation, digital advertising, branding, web design & development, PR, and influencer marketing.\n\nWe tailor each solution to help your brand grow and stand out '}<Ico name="bulb" /></>),
-        bookCta,
+        contactCta,
       ],
     },
     start: {
@@ -250,8 +249,6 @@ export default function ChatWidget() {
           <>
             {'You can start by filling out our contact form here:\n\n'}
             <A href={CONTACT}><span className="cw-link-text">Contact Us</span> <Ico name="file" /></A>
-            {"\n\nOr, if you'd like to speak with us directly, you can book a quick meeting here:\n\n"}
-            <BookLink />
           </>
         ),
       ],
@@ -260,14 +257,14 @@ export default function ChatWidget() {
       echo: 'Do you work with businesses of all sizes?',
       bubbles: [
         (<>{'Absolutely! We work with startups, SMEs, and large enterprises.\nNo matter the size, we craft strategies that fit your budget, industry, and goals — ensuring measurable results '}<Ico name="bar-chart" /></>),
-        bookCta,
+        contactCta,
       ],
     },
     social: {
       echo: 'Social Media Management',
       bubbles: [
         (<>{'Yes! '}<Ico name="target" />{' We offer end-to-end social media management, including:\n- Content creation\n- Scheduling\n- Community engagement\n- Performance reporting\n\nOur goal is to help your brand connect with your audience and grow online.'}</>),
-        bookCta,
+        contactCta,
       ],
     },
     pricing: {
@@ -279,8 +276,6 @@ export default function ChatWidget() {
             {'Want to get a personalized quote?\n'}
             <Ico name="arrow-right" />{' '}
             <A href={CONTACT}><span className="cw-link-text">Get a Quote</span> <Ico name="file" /></A>
-            {'\n\nOr schedule a quick call to discuss your needs:\n\n'}
-            <BookLink />
           </>
         ),
       ],
@@ -292,8 +287,6 @@ export default function ChatWidget() {
           <>
             {'No problem! '}<Ico name="smile" />{'\nYou can share your question below, or reach out to us directly — we\'ll get back to you shortly.\n\n'}
             <A href={CONTACT}><span className="cw-link-text">Contact us</span> <Ico name="inbox" /></A>
-            {'\n\n'}
-            <BookLink />
           </>
         ),
       ],
