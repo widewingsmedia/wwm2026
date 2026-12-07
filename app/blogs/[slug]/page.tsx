@@ -7,7 +7,7 @@ import { POSTS, isPublished } from '../posts-data';
 import '../blog-post.css';
 import FaqAccordion from './FaqAccordion';
 import { getBlogContent } from '@/lib/admin/blog-kv';
-import { getPageMetadata } from '@/lib/seo';
+import { getPageMetadata, SITE_URL } from '@/lib/seo';
 import { getPageSchema } from '@/lib/schema';
 import SchemaScripts from '@/components/SchemaScripts';
 import { getAllPosts } from '@/lib/admin/all-posts';
@@ -16,6 +16,7 @@ import { getHiddenSlugs } from '@/lib/admin/post-visibility-kv';
 import { buildBlogSchema } from '@/lib/schema-builder';
 import { serviceLinkFor } from '@/lib/blog-service-links';
 import { DECEMBER_2026_CONTENT, DECEMBER_2026_FAQS } from './december-2026-posts';
+import { QUESTION_ANSWERS } from './question-answers';
 import type { Post } from '../posts-data';
 
 export const revalidate = 0; // always fetch fresh from KV, never cache
@@ -8054,6 +8055,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     }
   }
 
+  // Q&A section from real Google question searches (question-answers.ts)
+  const questionAnswers = QUESTION_ANSWERS[slug];
+  if (questionAnswers) {
+    postSchema = [...postSchema, {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/${slug}/#questions`,
+      mainEntity: questionAnswers.items.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    }];
+  }
+
   /* TOC: pull h2 headings from content string representation */
   const tocItems = [
     'How It Works in Dubai',
@@ -8121,6 +8137,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <article className="bp-article">
             {content ?? (
               <p>Full article coming soon. Check back shortly for the complete post.</p>
+            )}
+            {questionAnswers && (
+              <section className="bp-questions">
+                <h2>{questionAnswers.heading}</h2>
+                <FaqAccordion items={questionAnswers.items} />
+              </section>
             )}
             <p className="bp-service-link">
               Want expert help with this? Wide Wings Media offers{' '}
