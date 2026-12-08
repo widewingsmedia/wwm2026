@@ -5,9 +5,11 @@ import { getAllPosts } from '@/lib/admin/all-posts';
 import { getHiddenSlugs } from '@/lib/admin/post-visibility-kv';
 import { LIST_DATE, SITEMAP_URLS } from '@/lib/sitemap-urls';
 
-// Re-checked periodically so scheduled posts (see posts-data.ts publishAt)
-// drop into the sitemap on their own, without a new deploy.
-export const revalidate = 300;
+// Built on every request so scheduled posts (see posts-data.ts publishAt) drop
+// into the sitemap the moment they go live, without a new deploy. A time-based
+// `revalidate` was not enough: on Vercel the sitemap stayed cached until the
+// next deploy (seen 8 Dec 2026, when the day's post was missing for hours).
+export const dynamic = 'force-dynamic';
 
 // Only served with real entries once the site is live — see app/robots.ts for
 // the same NEXT_PUBLIC_SITE_LIVE gate, so search engines never index the
