@@ -74,7 +74,7 @@ export const DECEMBER_2026_CONTENT: Record<string, React.ReactNode> = {
 
       <h2>Ad Spend vs. Management Fee</h2>
       <p>The total cost of running Google Ads has two parts. The <strong>ad spend</strong> is paid directly to Google for clicks. The <strong>management fee</strong> pays for the work around it: keyword research, ad writing, bid strategy, conversion tracking, testing and reporting.</p>
-      <p>A well-managed account usually spends less to win each lead, because budget stops going to searches that never convert. Our <Link href="/ppc-advertising-company-dubai/">Google Ads management in Dubai</Link> covers setup, tracking and ongoing optimisation.</p>
+      <p>A well-managed account usually spends less to win each lead, because budget stops going to searches that never convert. Our <Link href="/ppc-advertising-company-dubai/">Google Ads management in Dubai</Link> covers setup, tracking and ongoing optimisation. To see every campaign type we run, from Search and Shopping to YouTube, read about our <Link href="/google-ads-agency-dubai/">Google Ads agency in Dubai</Link>.</p>
 
       <h2>How to Make Every Dirham Work Harder</h2>
       <ul>

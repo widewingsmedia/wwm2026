@@ -175,6 +175,36 @@ export const QUESTION_ANSWERS: Record<string, { heading: string; items: Question
     ],
   },
 
+  'google-ads-agency-dubai': {
+    heading: 'Frequently Asked Questions About Google Ads Agencies in Dubai',
+    items: [
+      {
+        q: 'What does a Google Ads agency in Dubai do?',
+        a: 'A Google Ads agency plans and runs your paid campaigns on Google. It researches keywords, writes the ads, sets budgets and bids, targets the right locations and audiences in the UAE, sets up conversion tracking, and keeps improving the campaigns so more of the budget turns into enquiries and sales.',
+      },
+      {
+        q: 'Is Google AdWords the same as Google Ads?',
+        a: 'Yes. Google AdWords was renamed Google Ads in 2018. A Google AdWords agency in Dubai and a Google Ads agency in Dubai offer the same service.',
+      },
+      {
+        q: 'How much does Google Ads cost in Dubai?',
+        a: 'There is no fixed price. You set a daily budget and pay for clicks, and the cost per click depends on your industry, competition and targeting, usually between AED 3 and AED 25. Agency management is charged separately from the money paid to Google.',
+      },
+      {
+        q: 'Which Google Ads campaigns can you manage?',
+        a: 'We manage Google Search, Display, Shopping, Performance Max, YouTube, local and remarketing campaigns, choosing the mix that fits your goal, whether that is leads, online sales or brand awareness.',
+      },
+      {
+        q: 'How long does it take to see results from Google Ads?',
+        a: 'Ads can start showing within a day of approval, so traffic arrives quickly. Most campaigns need two to four weeks of data to settle, and results keep improving as budget moves to the keywords and ads that bring real enquiries.',
+      },
+      {
+        q: 'How do I choose the right Google Ads agency in Dubai?',
+        a: 'Ask for examples of results in your industry, check that they set up conversion tracking from day one, make sure the ad account stays in your name, and agree on monthly reports that show leads and sales, not only clicks.',
+      },
+    ],
+  },
+
   'top-social-media-marketing-agencies-in-dubai': {
     heading: 'Frequently Asked Questions About Social Media Agencies in Dubai',
     items: [
