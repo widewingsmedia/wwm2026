@@ -450,6 +450,31 @@ const BLOG_SEO: Record<string, { metaTitle: string; metaDescription?: string; fo
     focusKeyword: 'Google Ads agency in Dubai',
     secondaryKeywords: 'Google AdWords Dubai, PPC management Dubai, Google advertising UAE',
   },
+  // January 2027 posts: short titles so Google shows them in full
+  'ecommerce-website-cost-dubai': {
+    metaTitle: 'Ecommerce Website Cost in Dubai: 2027 Price Guide',
+    metaDescription: 'What an online store costs in Dubai: platform, design, Arabic support, payments, delivery and running costs after launch. Compare quotes the right way.',
+    focusKeyword: 'ecommerce website cost Dubai',
+    secondaryKeywords: 'ecommerce website development Dubai, Shopify website cost UAE, online store price Dubai',
+  },
+  'seo-cost-dubai': {
+    metaTitle: 'SEO Cost in Dubai: 2027 Pricing Guide',
+    metaDescription: 'How SEO is priced in Dubai, what drives the cost, what a good SEO package includes and the warning signs in cheap SEO deals.',
+    focusKeyword: 'SEO cost Dubai',
+    secondaryKeywords: 'SEO pricing Dubai, SEO packages UAE, local SEO cost Dubai',
+  },
+  'meta-ads-guide-uae': {
+    metaTitle: 'Instagram & Facebook Ads in the UAE: 2027 Guide',
+    metaDescription: 'Run Meta ads that bring enquiries in the UAE: the right objective, Pixel tracking, targeting, Click-to-WhatsApp ads, creative and budget.',
+    focusKeyword: 'Meta ads UAE',
+    secondaryKeywords: 'Facebook ads UAE, Instagram ads Dubai, paid Meta advertising UAE',
+  },
+  'outdoor-advertising-cost-dubai': {
+    metaTitle: 'Outdoor Advertising Cost in Dubai: Billboards & Malls',
+    metaDescription: 'What drives the cost of billboards, bridge banners, mall screens and digital outdoor advertising in Dubai, and how to plan and measure a campaign.',
+    focusKeyword: 'outdoor advertising cost Dubai',
+    secondaryKeywords: 'billboard advertising cost Dubai, shopping mall advertising cost, DOOH Dubai',
+  },
   'healthcare-marketing-agency-in-dubai': {
     metaTitle: 'Healthcare Marketing Agency in Dubai | Wide Wings Media',
     focusKeyword: 'healthcare marketing agency in Dubai',

@@ -17,6 +17,7 @@ import { buildBlogSchema } from '@/lib/schema-builder';
 import { serviceLinkFor } from '@/lib/blog-service-links';
 import { DECEMBER_2026_CONTENT, DECEMBER_2026_FAQS } from './december-2026-posts';
 import { QUESTION_ANSWERS } from './question-answers';
+import { JANUARY_2027_CONTENT, JANUARY_2027_FAQS } from './january-2027-posts';
 import type { Post } from '../posts-data';
 
 export const revalidate = 0; // always fetch fresh from KV, never cache
@@ -8022,7 +8023,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const kvHtml = await getBlogContent(slug);
   const content = kvHtml
     ? <div dangerouslySetInnerHTML={{ __html: kvHtml }} />
-    : CONTENT[slug] ?? DECEMBER_2026_CONTENT[slug];
+    : CONTENT[slug] ?? DECEMBER_2026_CONTENT[slug] ?? JANUARY_2027_CONTENT[slug];
   const related = getRelated(allPosts, hiddenSlugs, slug, post.category);
   const serviceLink = serviceLinkFor(slug, post.category);
 
@@ -8052,7 +8053,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         image: post.image,
         category: post.category,
         createdAt: post.publishAt,
-        faqItems: DECEMBER_2026_FAQS[slug] ?? [],
+        faqItems: DECEMBER_2026_FAQS[slug] ?? JANUARY_2027_FAQS[slug] ?? [],
       });
     }
   }
