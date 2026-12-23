@@ -6,7 +6,12 @@ import type { SessionPayload } from '@/lib/admin/auth';
 import type { Enquiry } from '@/lib/admin/store';
 import type { SheetSettings } from '@/lib/admin/settings';
 
-const APPS_SCRIPT_CODE = `function doPost(e) {
+// The alert address lives in the script, never in the request: the web app URL is
+// open to anyone, so a recipient taken from the request could be used to send spam.
+const APPS_SCRIPT_CODE = `// Who gets an email for each new enquiry. Separate several with commas.
+var ALERT_EMAIL = 'info@wide-wings.ae';
+
+function doPost(e) {
   var d = JSON.parse(e.postData.contents);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet;
@@ -37,8 +42,46 @@ const APPS_SCRIPT_CODE = `function doPost(e) {
     sheet.appendRow(['Date', 'Full Name', 'Email', 'Phone', 'Requested Service', 'Message']);
   }
   sheet.appendRow([d.receivedAt, d.name, d.email, d.phone, d.service, d.message]);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+  var emailed = sendAlert(d, ss.getUrl());
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, emailed: emailed }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Runs after the row is saved, so an email problem never loses a lead.
+function sendAlert(d, sheetUrl) {
+  if (!ALERT_EMAIL) return false;
+  try {
+    var received = Utilities.formatDate(new Date(d.receivedAt), 'Asia/Dubai', 'd MMM yyyy, HH:mm');
+    var message = {
+      to: ALERT_EMAIL,
+      name: 'Wide Wings Website',
+      subject: ('New website enquiry: ' + d.name + ' (' + d.service + ')').replace(/[\\r\\n]+/g, ' ').slice(0, 200),
+      body: [
+        'Name: ' + d.name,
+        'Email: ' + d.email,
+        'Phone: ' + (d.phone || 'not given'),
+        'Service: ' + d.service,
+        'Received: ' + received + ' (UAE time)',
+        'Form: ' + (d.source === 'leadsheet' ? 'Direct Leads' : 'Contact page'),
+        '',
+        'Message:',
+        d.message,
+        '',
+        'All leads: ' + sheetUrl
+      ].join('\\n')
+    };
+    if (d.email) message.replyTo = d.email;
+    MailApp.sendEmail(message);
+    return true;
+  } catch (err) {
+    console.error('Alert email failed: ' + err);
+    return false;
+  }
+}
+
+// Run this once from the Apps Script editor to allow sending email.
+function testAlert() {
+  MailApp.sendEmail(ALERT_EMAIL, 'Website enquiry alerts are on', 'You will get an email like this for each new website enquiry.');
 }`;
 
 export default function EnquiriesAdmin() {
@@ -91,7 +134,7 @@ export default function EnquiriesAdmin() {
     const res = await fetch('/api/admin/settings', { method: 'POST' });
     const body = await res.json().catch(() => null);
     setSheetsMsg(res.ok
-      ? { kind: 'ok', text: 'Test row sent — check your Google Sheet.' }
+      ? { kind: 'ok', text: 'Test row sent — check your Google Sheet and the alert inbox.' }
       : { kind: 'err', text: body?.error ?? 'Test failed.' });
     setSheetsBusy(false);
   }
@@ -137,7 +180,7 @@ export default function EnquiriesAdmin() {
             <div>
               <div className="adm-card-title">Google Sheets Sync</div>
               <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginTop: 3 }}>
-                Every contact form submission is also saved as a row in your Google Sheet — /contact goes to the &quot;Website Leads&quot; tab, /leadsheet goes to the &quot;Direct Leads&quot; tab in the same sheet.
+                Every contact form submission is also saved as a row in your Google Sheet — /contact goes to the &quot;Website Leads&quot; tab, /leadsheet goes to the &quot;Direct Leads&quot; tab in the same sheet. The script below also emails your team about each new enquiry.
               </div>
             </div>
             <span className={`adm-badge ${sheets.enabled ? 'adm-badge-new' : 'adm-badge-read'}`}>
@@ -209,7 +252,8 @@ export default function EnquiriesAdmin() {
               </summary>
               <ol style={{ paddingLeft: 20, marginTop: 10, display: 'grid', gap: 6 }}>
                 <li>Open (or create) your Google Sheet, then go to <strong>Extensions → Apps Script</strong>.</li>
-                <li>Delete any code there and paste the script below, then click <strong>Save</strong>.</li>
+                <li>Delete any code there and paste the script below. Check the <strong>ALERT_EMAIL</strong> line at the top, then click <strong>Save</strong>.</li>
+                <li>Choose <strong>testAlert</strong> in the function menu, click <strong>Run</strong> and allow the permissions. A test email should arrive.</li>
                 <li>Make sure your sheet has a tab named exactly &quot;Website Leads&quot; (for /contact) and one named exactly &quot;Direct Leads&quot; (for /leadsheet) — the script matches by name, case-insensitive.</li>
                 <li>
                   If you already have a deployment: <strong>Deploy → Manage deployments</strong>, click the pencil icon, and choose <strong>New version</strong> so the same Web app URL picks up the updated code.<br />
