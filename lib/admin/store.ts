@@ -65,7 +65,7 @@ export interface Enquiry {
   message: string;
   status: 'new' | 'read';
   receivedAt: string;
-  source?: string; // 'contact' (default) or 'leadsheet' — which form submitted this
+  source?: string; // 'contact' (default), 'leadsheet' or 'chat' — where the enquiry came from
 }
 
 export interface ChatEvent {

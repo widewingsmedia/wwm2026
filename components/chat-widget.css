@@ -286,6 +286,61 @@
 .cw-option:hover .cw-option-chev { background: #a73184; color: #fff; }
 .cw-option-chev .cw-ico { width: 16px; height: 16px; }
 
+/* Quote questionnaire: short answers sit side by side so the question stays in view */
+.cw-options-compact { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.cw-options-compact .cw-option {
+  width: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-color: #d9dbe6;
+}
+.cw-options-compact .cw-option-chev { display: none; }
+
+.cw-form { flex: 1; min-width: 0; font-family: 'Calibri', sans-serif; }
+.cw-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+.cw-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; color: #2e2e62; }
+.cw-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #b9bccb;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+  font-weight: 400;
+}
+.cw-form input:focus-visible { outline: 2px solid #a73184; outline-offset: 1px; }
+.cw-form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #a73184;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cw-form button:hover { background: #8d296f; }
+.cw-form fieldset:disabled { opacity: 0.65; }
+.cw-form fieldset:disabled button { cursor: default; }
+.cw-form-error { margin: 0; font-size: 14px; color: #b42318; }
+.cw-form-note { margin: 10px 0 0; font-size: 12px; color: #6b7280; }
+.cw-form-note a { color: #6b7280; text-decoration: underline; }
+
+.cw-wa {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #0f7a5f;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cw-wa:hover { background: #0b614b; }
+
 /* ── Inline SVG icons ── */
 .cw-ico {
   display: inline-block;

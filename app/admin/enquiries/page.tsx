@@ -155,7 +155,7 @@ export default function EnquiriesAdmin() {
   const fakeSession: SessionPayload = session ?? { username: 'enquiry', role: 'enquiry', displayName: 'Enquiry Viewer' };
 
   return (
-    <AdminShell session={fakeSession} title="Enquiries" subtitle="Messages received from the website contact form">
+    <AdminShell session={fakeSession} title="Enquiries" subtitle="Messages received from the website contact form and chat">
 
       {/* STATS */}
       <div className="adm-stat-grid" style={{ marginBottom: 24 }}>
@@ -332,7 +332,7 @@ export default function EnquiriesAdmin() {
 
             <div className="adm-detail-row"><span className="adm-detail-key">Name</span><span className="adm-detail-val">{selected.name}</span></div>
             <div className="adm-detail-row"><span className="adm-detail-key">Email</span>
-              <span className="adm-detail-val"><a href={`mailto:${selected.email}`} style={{ color: '#a73184' }}>{selected.email}</a></span>
+              <span className="adm-detail-val">{selected.email ? <a href={`mailto:${selected.email}`} style={{ color: '#a73184' }}>{selected.email}</a> : 'Not given'}</span>
             </div>
             <div className="adm-detail-row"><span className="adm-detail-key">Phone</span>
               <span className="adm-detail-val"><a href={`tel:${selected.phone}`} style={{ color: '#a73184' }}>{selected.phone}</a></span>
@@ -348,9 +348,16 @@ export default function EnquiriesAdmin() {
             </div>
 
             <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-              <a href={`mailto:${selected.email}?subject=Re: Your enquiry about ${selected.service}`} className="adm-btn adm-btn-primary" style={{ textDecoration: 'none' }}>
-                Reply via Email
-              </a>
+              {selected.email ? (
+                <a href={`mailto:${selected.email}?subject=Re: Your enquiry about ${selected.service}`} className="adm-btn adm-btn-primary" style={{ textDecoration: 'none' }}>
+                  Reply via Email
+                </a>
+              ) : (
+                // Chat leads can leave only a number. A local UAE number (05…) needs its country code for wa.me.
+                <a href={`https://wa.me/${selected.phone.replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=5\d{8}$)/, '971')}`} target="_blank" rel="noopener noreferrer" className="adm-btn adm-btn-primary" style={{ textDecoration: 'none' }}>
+                  Reply on WhatsApp
+                </a>
+              )}
               <button className="adm-btn adm-btn-outline" onClick={() => setSelected(null)}>Close</button>
             </div>
           </div>

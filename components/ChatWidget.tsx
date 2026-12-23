@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { trackEvent as trackGa } from '@/components/Analytics';
 import './chat-widget.css';
 
 /* ── Destinations ── */
 const CALENDLY = 'https://calendly.com/wide-wings-media';
 const CONTACT = '/contact';
+const WHATSAPP = 'https://wa.me/971555657609';
 
 /* ── Inline SVG icon set ── */
 type IconName =
@@ -92,10 +94,64 @@ const BookLink = () => (
 
 /* ── Message model ── */
 type Opt = { label: ReactNode; echo: string; onClick: () => void };
-type BotItem = { type: 'bubble'; node: ReactNode } | { type: 'options'; opts: Opt[] };
+type BotItem =
+  | { type: 'bubble'; node: ReactNode }
+  | { type: 'options'; opts: Opt[]; compact?: boolean }
+  | { type: 'quote-form' };
 type LogItem =
   | { id: number; role: 'user'; text: string }
   | { id: number; role: 'bot'; item: BotItem };
+
+/* ── Quote questionnaire ── */
+type QuoteAnswers = { service: string; goal: string; start: string };
+
+const QUOTE_SERVICES = ['Social Media', 'SEO', 'Google / Meta Ads', 'Website', 'Branding & Design', 'Video & Photo', 'Outdoor Ads', 'Not sure yet'];
+const QUOTE_GOALS = ['More leads or sales', 'More brand awareness', 'New launch', 'Improve what I have'];
+const QUOTE_STARTS = ['Now', 'Within a month', 'Just exploring'];
+
+// Same rules as /api/contact: an email, or a phone number of 7 to 15 digits.
+function parseContact(value: string): { email: string; phone: string } | null {
+  const v = value.trim();
+  if (v.includes('@')) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? { email: v, phone: '' } : null;
+  const digits = v.replace(/\D/g, '');
+  return /^[+\d\s().-]+$/.test(v) && digits.length >= 7 && digits.length <= 15 ? { email: '', phone: v } : null;
+}
+
+function QuoteForm({ onSend }: { onSend: (name: string, contact: { email: string; phone: string }) => Promise<void> }) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [error, setError] = useState('');
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status !== 'idle') return;
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const contact = parseContact(String(data.get('contact') ?? ''));
+    if (!name) { setError('Please enter your name.'); return; }
+    if (!contact) { setError('Please enter a valid WhatsApp number or email.'); return; }
+    setError('');
+    setStatus('sending');
+    try {
+      await onSend(name, contact);
+      setStatus('sent');
+    } catch {
+      setError('Sorry, that did not send. Please try again.');
+      setStatus('idle');
+    }
+  }
+
+  return (
+    <form className="cw-form" onSubmit={handleSubmit} noValidate>
+      <fieldset disabled={status !== 'idle'}>
+        <label>Your name<input name="name" type="text" autoComplete="name" maxLength={100} /></label>
+        <label>WhatsApp number or email<input name="contact" type="text" maxLength={200} /></label>
+        {error && <p className="cw-form-error" role="alert">{error}</p>}
+        <button type="submit">{status === 'idle' ? 'Send' : status === 'sending' ? 'Sending…' : 'Sent'}</button>
+      </fieldset>
+      <p className="cw-form-note">By sending, you agree to our <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    </form>
+  );
+}
 
 const bookCta = (
   <>
@@ -129,6 +185,8 @@ export default function ChatWidget() {
   const idRef = useRef(0);
   const timers = useRef<number[]>([]);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const quote = useRef<QuoteAnswers>({ service: '', goal: '', start: '' });
+  const conversation = useRef(0);
 
   const nextId = () => ++idRef.current;
   const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
@@ -169,6 +227,7 @@ export default function ChatWidget() {
   ];
 
   const mainOpts = (): Opt[] => [
+    { label: <>Get a free quote <Ico name="file" /></>, echo: 'Get a free quote', onClick: startQuote },
     { label: <>Learn about our services <Ico name="bulb" /></>, echo: 'Learn about our services', onClick: () => openFaq('Learn about our services') },
     { label: <>Book a meeting <Ico name="calendar" /></>, echo: 'Book a meeting', onClick: () => external('Book a meeting', CALENDLY) },
     { label: <>Contact our team <Ico name="mail" /></>, echo: 'Contact our team', onClick: () => external('Contact our team', CONTACT) },
@@ -190,6 +249,78 @@ export default function ChatWidget() {
       What would you like to do today?
     </>
   );
+
+  const askQuote = (question: ReactNode, answers: string[], onPick: (answer: string) => void) => {
+    clearTimers();
+    botSequence([
+      { type: 'bubble', node: question },
+      {
+        type: 'options',
+        compact: true,
+        opts: answers.map((a) => ({
+          label: a,
+          echo: a,
+          onClick: () => { pushUser(a); trackEvent('option_click', a); onPick(a); },
+        })),
+      },
+    ]);
+  };
+
+  const startQuote = () => {
+    pushUser('Get a free quote');
+    trackEvent('option_click', 'Get a free quote');
+    askQuote('Great! Just 4 quick questions.\n\n1 of 4: What do you need help with?', QUOTE_SERVICES, (service) => {
+      quote.current.service = service;
+      askQuote('2 of 4: What is your main goal?', QUOTE_GOALS, (goal) => {
+        quote.current.goal = goal;
+        askQuote('3 of 4: When do you want to start?', QUOTE_STARTS, (start) => {
+          quote.current.start = start;
+          clearTimers();
+          botSequence([
+            { type: 'bubble', node: '4 of 4: What is your name, and your WhatsApp number or email?' },
+            { type: 'quote-form' },
+          ]);
+        });
+      });
+    });
+  };
+
+  const sendQuote = async (name: string, contact: { email: string; phone: string }) => {
+    const { service, goal, start } = quote.current;
+    const current = conversation.current;
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        ...contact,
+        service,
+        message: `Sent from the website chat\nMain goal: ${goal}\nWants to start: ${start}\nContact: ${contact.phone || contact.email}\nPage: ${window.location.pathname}`,
+        source: 'chat',
+      }),
+    });
+    if (!res.ok) throw new Error('Quote request failed');
+    trackGa('generate_lead', { form: 'chat', service });
+    trackEvent('option_click', 'Quote request sent');
+    // The visitor closed the chat while it was sending: the lead is saved, nothing left to show.
+    if (current !== conversation.current) return;
+
+    const text = `Hi Wide Wings Media! I'm ${name}.\nService: ${service}\nMain goal: ${goal}\nStart: ${start}`;
+    clearTimers();
+    botSequence([
+      { type: 'bubble', node: `Thank you, ${name}! We have your details${service === 'Not sure yet' ? '' : ` for ${service}`}. Our team will get back to you within 24 hours.` },
+      {
+        type: 'bubble',
+        node: (
+          <>
+            {'Want a faster chat?\n\n'}
+            <a className="cw-wa" href={`${WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
+          </>
+        ),
+      },
+      { type: 'options', opts: externalFollowOpts() },
+    ]);
+  };
 
   const goMainMenu = () => {
     pushUser('Main menu');
@@ -301,6 +432,7 @@ export default function ChatWidget() {
   };
 
   const startConversation = () => {
+    conversation.current += 1;
     idRef.current = 0;
     setTyping(false);
     setMessages([
@@ -349,10 +481,15 @@ export default function ChatWidget() {
                       <div className="cw-mini-avatar"><span /></div>
                       <div className="cw-bubble">{msg.item.node}</div>
                     </div>
+                  ) : msg.item.type === 'quote-form' ? (
+                    <div className="cw-row cw-row-options">
+                      <div className="cw-mini-avatar"><span /></div>
+                      <QuoteForm onSend={sendQuote} />
+                    </div>
                   ) : (
                     <div className="cw-row cw-row-options">
                       <div className="cw-mini-avatar"><span /></div>
-                      <div className="cw-options">
+                      <div className={msg.item.compact ? 'cw-options cw-options-compact' : 'cw-options'}>
                         {msg.item.opts.map((opt, i) => (
                           <button key={i} className="cw-option" onClick={opt.onClick}>
                             <span className="cw-option-label">{opt.label}</span>
