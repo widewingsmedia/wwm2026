@@ -156,7 +156,7 @@ export default function ContactPage() {
                     <div className="card-3d-value">
                       <a href="tel:+97143352645">+971 4 335 2645</a><br/>
                       <a href="tel:+971555657609">+971 55 565 7609</a>
-                      <br/><a href="https://wa.me/971555657609" className="card-3d-cta">Chat on WhatsApp →</a>
+                      <br/><a href="https://wa.me/966500518553" className="card-3d-cta">Chat on WhatsApp →</a>
                     </div>
                   </div>
                 </div>

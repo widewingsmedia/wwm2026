@@ -7,7 +7,7 @@ import './chat-widget.css';
 /* ── Destinations ── */
 const CALENDLY = 'https://calendly.com/wide-wings-media';
 const CONTACT = '/contact';
-const WHATSAPP = 'https://wa.me/971555657609';
+const WHATSAPP = 'https://wa.me/966500518553';
 
 /* ── Inline SVG icon set ── */
 type IconName =

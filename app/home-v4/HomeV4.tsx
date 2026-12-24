@@ -85,7 +85,7 @@ const REVIEWS = [
 // "Let's talk" contact tiles + trust strip (contact details as on the live site).
 const TALK_TRUST = ['Google Verified Partner', 'Meta Verified Partner', '4.9★ Client Rating', 'No Minimum Retainer'];
 const TALK_CONTACTS = [
-  { label: 'WhatsApp', value: '+971 55 565 7609', href: 'https://wa.me/971555657609', ext: true, icon: <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z" /> },
+  { label: 'WhatsApp', value: '+966 50 051 8553', href: 'https://wa.me/966500518553', ext: true, icon: <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z" /> },
   { label: 'Email', value: 'info@wide-wings.ae', href: 'mailto:info@wide-wings.ae', icon: <><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3 7 12 13 21 7" /></> },
   { label: 'Call us', value: '+971 4 335 2645', href: 'tel:+97143352645', icon: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /> },
   { label: 'Contact form', value: 'Send an enquiry', href: '/contact/', icon: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></> },
@@ -509,7 +509,7 @@ export default function HomeV4({ posts }: { posts: Post[] }) {
               </div>
               <div>
                 <small>WhatsApp</small>
-                <a href="https://wa.me/971555657609" target="_blank" rel="noopener" tabIndex={menuOpen ? 0 : -1}>+971 55 565 7609</a>
+                <a href="https://wa.me/966500518553" target="_blank" rel="noopener" tabIndex={menuOpen ? 0 : -1}>+966 50 051 8553</a>
               </div>
             </div>
             <div className="v4-menu-social">

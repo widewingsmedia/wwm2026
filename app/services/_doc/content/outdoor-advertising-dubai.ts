@@ -279,7 +279,7 @@ export const page: ServiceDoc = {
           ]
         },
         {
-          "p": "Prefer to talk it through first? [Call](tel:+97143352645) **or** [WhatsApp](https://wa.me/971555657609) **Our Dubai Team** on +971 55 565 7609."
+          "p": "Prefer to talk it through first? [Call](tel:+97143352645) **or** [WhatsApp](https://wa.me/966500518553) **Our Dubai Team** on +966 50 051 8553."
         }
       ]
     }

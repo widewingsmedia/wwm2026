@@ -97,7 +97,7 @@ this project (CLI is logged in to a different team). See `../CLAUDE.md`.
 ### Global chrome (`app/layout.tsx`)
 
 Header, Footer, `ScrollReveal`, sitewide JSON‑LD (`SITEWIDE_SCHEMA`), floating
-WhatsApp button (`wa.me/971555657609`), and `ChatWidget` — all hidden on `/admin`,
+WhatsApp button (`wa.me/966500518553`), and `ChatWidget` — all hidden on `/admin`,
 `/leadsheet` and `/home-v4`. Header nav: Home / Services / About Us / Blogs / News / Contact Us.
 Root title template `'%s | Wide Wings Media'`.
 
@@ -136,7 +136,7 @@ Root title template `'%s | Wide Wings Media'`.
     `lib/schema-clean.ts`, which drops `Product` / `Review` / `AggregateRating` nodes and `aggregateRating`
     / `review` keys (the scraped old-site schema claimed 4.9★ / 120). The real reviews live on the Google
     Business Profile.
-  - **One NAP everywhere:** phone `+971 4 335 2645` (office; `+971 55 565 7609` is the mobile/WhatsApp),
+  - **One NAP everywhere:** phone `+971 4 335 2645` (office; `+971 55 565 7609` is the mobile, `+966 50 051 8553` is WhatsApp since 2026-12-24),
     address `Goshi Warehouse City, Warehouse 47, 19D Street, Al Quoz Industrial Area 3, Dubai` — the same
     wording as the Google Business Profile ("Wide Wings Media LLC"). `SITEWIDE_SCHEMA` is typed as
     `Organization` (`@id https://wide-wings.ae/#organization`) with that address.

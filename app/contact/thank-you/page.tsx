@@ -46,7 +46,7 @@ export default function ThankYouPage() {
             <Link href="/digital-marketing-services/" className="ty-btn ty-btn-outline">
               Explore Our Services
             </Link>
-            <a href="https://wa.me/971555657609" className="ty-btn ty-btn-outline" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/966500518553" className="ty-btn ty-btn-outline" target="_blank" rel="noopener noreferrer">
               Chat on WhatsApp
             </a>
           </div>

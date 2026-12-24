@@ -357,7 +357,7 @@ function FinalCta({ s }: { s: Section }) {
         <span className="section-label">Let&apos;s Talk</span>
         <h2 className="cb-cta-h2"><TwoTone text={s.h2} /></h2>
         <div className="sd-cta-body"><Blocks blocks={rest} /></div>
-        <Buttons ctas={ctas.length ? ctas : [DEFAULT_CTA, { label: 'WhatsApp Us', href: 'https://wa.me/971555657609' }]} />
+        <Buttons ctas={ctas.length ? ctas : [DEFAULT_CTA, { label: 'WhatsApp Us', href: 'https://wa.me/966500518553' }]} />
       </div>
     </section>
   );

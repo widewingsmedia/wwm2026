@@ -251,7 +251,7 @@ export const page: ServiceDoc = {
           "p": "**Send us your brief, required dimensions, deadline, existing copy, and brand files. Our team can review the scope and prepare a tailored proposal.**"
         },
         {
-          "p": "[Request a Design Quote](/contact/) **or** [contact Wide Wings Media on WhatsApp](https://wa.me/971555657609)**.**"
+          "p": "[Request a Design Quote](/contact/) **or** [contact Wide Wings Media on WhatsApp](https://wa.me/966500518553)**.**"
         }
       ]
     }
