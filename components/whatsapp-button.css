@@ -1,0 +1,80 @@
+/* ── WhatsApp button: list of ready questions ── */
+button.wa-float { border: none; padding: 0; cursor: pointer; }
+button.wa-float:focus-visible { outline: 3px solid #0b6b3a; outline-offset: 3px; }
+
+.wa-panel {
+  position: fixed;
+  right: 32px;
+  bottom: 104px;
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 124px);
+  max-height: calc(100dvh - 124px);
+  overflow-y: auto;
+  background: #faf6f9;
+  border-radius: 20px;
+  z-index: 1002; /* above the chat launcher (1000) and chat panel (1001) */
+  box-shadow: 0 20px 45px -10px rgba(20, 20, 46, .35);
+  transform-origin: bottom right;
+  animation: wa-panel-in .22s cubic-bezier(.16, 1, .3, 1);
+}
+.wa-panel:focus { outline: none; }
+@keyframes wa-panel-in {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.wa-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 12px 16px 20px;
+  background: linear-gradient(150deg, #a73184 0%, #7a2361 100%); /* same as the chat button */
+  color: #fff;
+}
+.wa-panel-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; }
+.wa-panel-sub { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: #f9e3f2; }
+.wa-panel-close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.wa-panel-close:hover { background: rgba(255, 255, 255, .14); }
+.wa-panel-close:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+.wa-panel-list { list-style: none; margin: 0; padding: 14px; display: grid; gap: 8px; }
+.wa-panel-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #ead3e2;
+  border-radius: 12px;
+  background: #fff;
+  color: #14142e;
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.wa-panel-list a svg { flex-shrink: 0; color: #a73184; }
+.wa-panel-list a:hover { background: #fbeaf5; border-color: #a73184; }
+.wa-panel-list a:focus-visible { outline: 2px solid #a73184; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  .wa-panel { right: 16px; bottom: 84px; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-panel { animation: none; }
+}

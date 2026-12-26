@@ -97,7 +97,7 @@ this project (CLI is logged in to a different team). See `../CLAUDE.md`.
 ### Global chrome (`app/layout.tsx`)
 
 Header, Footer, `ScrollReveal`, sitewide JSON‑LD (`SITEWIDE_SCHEMA`), floating
-WhatsApp button (`wa.me/966500518553`), and `ChatWidget` — all hidden on `/admin`,
+WhatsApp button (`WhatsAppButton`: 6 ready questions, each opens `wa.me/966500518553` with the message typed), and `ChatWidget` — all hidden on `/admin`,
 `/leadsheet` and `/home-v4`. Header nav: Home / Services / About Us / Blogs / News / Contact Us.
 Root title template `'%s | Wide Wings Media'`.
 
